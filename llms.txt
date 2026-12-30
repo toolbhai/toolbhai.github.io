@@ -23,6 +23,10 @@ Free online tools that run in the browser; files are never uploaded.
 - [QR Code Generator](https://toolbhai.github.io/qr-code-generator/): Create free QR codes for links and text.
 - [YouTube Thumbnail Preview](https://toolbhai.github.io/youtube-thumbnail-preview/): See how your thumbnail looks before publishing.
 - [JSON Formatter & Validator](https://toolbhai.github.io/json-formatter/): Format, validate and minify JSON instantly.
+- [YouTube Title Generator](https://toolbhai.github.io/youtube-title-generator/): Generate catchy YouTube titles for Shorts and long videos.
+- [YouTube Keywords Generator](https://toolbhai.github.io/youtube-keywords-generator/): Generate bulk YouTube tags and keywords from one topic.
+- [YouTube Description Generator](https://toolbhai.github.io/youtube-description-generator/): Write a professional YouTube description from a few words.
+- [YouTube Timestamps & Chapters Generator](https://toolbhai.github.io/youtube-timestamps-generator/): Create professional YouTube chapters and timestamp links.
 
 ## Guides
 - [How to Compress an Image Without Losing Too Much Quality](https://toolbhai.github.io/guides/how-to-compress-image-without-losing-quality/)
