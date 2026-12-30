@@ -1,0 +1,31 @@
+# ToolBhai
+
+Free online tools that run in the browser; files are never uploaded.
+
+## Tools
+- [Image Compressor](https://toolbhai.github.io/image-compressor/): Reduce JPG, PNG and WebP file size while keeping quality.
+- [Compress Image to 50 KB](https://toolbhai.github.io/compress-image-to-50kb/): Shrink any image under 50 KB for forms and uploads.
+- [Compress Image to 100 KB](https://toolbhai.github.io/compress-image-to-100kb/): Shrink any image under 100 KB without losing clarity.
+- [Image Resizer](https://toolbhai.github.io/image-resizer/): Change image width and height in pixels, free.
+- [JPG to PNG Converter](https://toolbhai.github.io/jpg-to-png/): Convert JPG images to PNG online, free.
+- [PNG to JPG Converter](https://toolbhai.github.io/png-to-jpg/): Convert PNG images to smaller JPG files.
+- [JPG to WebP Converter](https://toolbhai.github.io/jpg-to-webp/): Convert JPG to WebP for faster websites.
+- [Image Cropper](https://toolbhai.github.io/image-cropper/): Crop images to square, 16:9, 4:5 and more.
+- [Merge PDF](https://toolbhai.github.io/merge-pdf/): Combine several PDF files into one document.
+- [Split PDF](https://toolbhai.github.io/split-pdf/): Extract pages from a PDF into a new file.
+- [JPG to PDF Converter](https://toolbhai.github.io/jpg-to-pdf/): Turn JPG and PNG images into a PDF document.
+- [Word Counter](https://toolbhai.github.io/word-counter/): Count words, characters and reading time instantly.
+- [Character Counter](https://toolbhai.github.io/character-counter/): Count characters with and without spaces.
+- [Age Calculator](https://toolbhai.github.io/age-calculator/): Calculate exact age in years, months and days.
+- [Percentage Calculator](https://toolbhai.github.io/percentage-calculator/): Find percentages and percentage of a number.
+- [Discount Calculator](https://toolbhai.github.io/discount-calculator/): Calculate sale price and money saved.
+- [Profit Calculator](https://toolbhai.github.io/profit-calculator/): Calculate profit, margin and markup per item.
+- [QR Code Generator](https://toolbhai.github.io/qr-code-generator/): Create free QR codes for links and text.
+- [YouTube Thumbnail Preview](https://toolbhai.github.io/youtube-thumbnail-preview/): See how your thumbnail looks before publishing.
+- [JSON Formatter & Validator](https://toolbhai.github.io/json-formatter/): Format, validate and minify JSON instantly.
+
+## Guides
+- [How to Compress an Image Without Losing Too Much Quality](https://toolbhai.github.io/guides/how-to-compress-image-without-losing-quality/)
+- [JPG vs PNG vs WebP: Which Format Should You Use?](https://toolbhai.github.io/guides/jpg-vs-png-vs-webp/)
+- [How to Merge PDF Files Safely](https://toolbhai.github.io/guides/how-to-merge-pdf-files/)
+- [Best YouTube Thumbnail Size and Design Tips](https://toolbhai.github.io/guides/best-youtube-thumbnail-size/)
