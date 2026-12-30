@@ -191,3 +191,60 @@ if(tool==="json"){const ta=$("#ta"),out=$("#outTa");
  $("#sampleBtn").onclick=()=>{ta.value='{"name":"ToolNest","free":true,"tools":["image","pdf","calculator"]}';run("fmt");};
  $("#copyBtn").onclick=async()=>{await navigator.clipboard.writeText(out.value);msg("Result copied.","ok");};
  $("#dlBtn").onclick=()=>download(new Blob([out.value],{type:"application/json"}),"toolnest.json");}
+/* ---- YouTube creator tools ---- */
+const cap=s=>s.replace(/\b\w/g,c=>c.toUpperCase());
+const cleanTopic=s=>s.trim().replace(/\s+/g," ");
+async function copyText(t,label){try{await navigator.clipboard.writeText(t);msg((label||"Copied")+" ✓","ok");}catch(e){msg("Copy failed — select and copy manually.","err");}}
+if(tool==="yttitle"){
+ $("#goBtn").onclick=()=>{const t=cleanTopic($("#topic").value);if(!t){msg("Type your video topic first.","err");return;}
+  const T=cap(t),type=$("#vtype").value,ur=$("#lang").value==="ur";let list=[];
+  if(type==="shorts"){list=[`${T} 😱`,`Wait For It… ${T}`,`Nobody Tells You This About ${T}`,`${T} in 30 Seconds`,`Stop Doing ${T} Wrong!`,`The Secret of ${T} 🤫`,`${T} — Full Result!`,`POV: ${T}`,`3 Seconds of ${T} Magic ✨`,`${T} Challenge!`];
+   if(ur)list.push(`${T} کا راز 😱`,`یہ دیکھو! ${T}`,`${T} صرف 30 سیکنڈ میں`);}
+  else{list=[`How to ${t} (Step by Step for Beginners)`,`${T}: Complete Guide 2026`,`7 ${T} Tips Nobody Shares`,`I Tried ${T} for 30 Days — Honest Result`,`${T} Explained Simply (Full Tutorial)`,`Stop Making These ${T} Mistakes!`,`${T} for Beginners — Start to Finish`,`The Truth About ${T} Nobody Tells You`,`${T} in 10 Minutes (Easy Method)`,`Why ${T} Is Easier Than You Think`,`${T}: Do This, Not That`,`Everything About ${T} in One Video`];
+   if(ur)list.push(`${T} مکمل طریقہ — شروع سے آخر تک`,`${T} کے 7 آسان طریقے`,`${T} میں یہ غلطی نہ کریں!`);}
+  $("#outList").innerHTML=list.map(x=>`<div class="row" style="align-items:center;border-bottom:1px solid var(--line);padding:10px 0"><div style="flex:1"><b>${x.replace(/</g,"&lt;")}</b><br><small>${x.length} characters</small></div><button class="btn ghost copyOne">Copy</button></div>`).join("");
+  $$(".copyOne").forEach((b,i)=>b.onclick=()=>copyText(list[i],"Title copied"));
+  msg(list.length+" titles generated ✓","ok");};
+}
+if(tool==="ytkeywords"){
+ $("#goBtn").onclick=()=>{const t=cleanTopic($("#topic").value).toLowerCase();if(!t){msg("Type your topic first.","err");return;}
+  const base=[t,`${t} tutorial`,`how to ${t}`,`${t} for beginners`,`${t} step by step`,`${t} full guide`,`${t} tips`,`best ${t}`,`${t} explained`,`${t} at home`,`easy ${t}`,`${t} 2026`,`${t} complete`,`${t} tricks`,`${t} mistakes`,`learn ${t}`,`${t} course free`,`${t} in hindi`,`${t} in urdu`,`${t} shorts`,`viral ${t}`,`${t} secrets`,`${t} method`,`${t} easy way`,`${t} full tutorial`];
+  let tags=[...new Set(base)];while(tags.join(", ").length>500)tags.pop();const joined=tags.join(", ");
+  $("#outTa").value=joined;
+  $("#hashTa").value=tags.slice(0,12).map(x=>"#"+x.replace(/[^a-z0-9 ]/gi,"").split(" ").map((w,i)=>i?cap(w):w).join("")).join(" ");
+  $("#copyBtn").hidden=false;$("#copyHashBtn").hidden=false;
+  msg(tags.length+" keywords · "+joined.length+" of 500 tag characters ✓","ok");};
+ $("#copyBtn").onclick=()=>copyText($("#outTa").value,"Tags copied");
+ $("#copyHashBtn").onclick=()=>copyText($("#hashTa").value,"Hashtags copied");
+}
+if(tool==="ytdesc"){
+ $("#goBtn").onclick=()=>{const title=cleanTopic($("#vtitle").value),topic=cleanTopic($("#topic").value).toLowerCase();
+  const pts=$("#points").value.split("\n").map(x=>x.trim()).filter(Boolean);
+  const ch=cleanTopic($("#channel").value);
+  if(!title||!topic){msg("Add the video title and topic first.","err");return;}
+  const hash=topic.replace(/[^a-z0-9 ]/gi,"").split(" ").filter(Boolean);
+  const tags=["#"+hash.map((w,i)=>i?cap(w):w).join(""),"#"+hash.join(""),"#tutorial","#howto","#forbeginners"].join(" ");
+  const desc=`${title}\n\nIn this video, you will learn ${topic} in a simple, step-by-step way — no confusion, no wasted time. Watch till the end for the complete method and the mistakes you must avoid.\n\n📌 In this video:\n${(pts.length?pts:["Complete step-by-step method","Free tools and settings you need","Common mistakes and how to avoid them","Final result and pro tips"]).map(p=>"✅ "+p).join("\n")}\n\n⏱️ Chapters:\n00:00 Intro\n(Add your chapter timestamps here — use the free Timestamps Generator on ToolBhai)\n\n👍 If this video helped you, like it, share it with a friend, and subscribe${ch?" to "+ch:""} for more practical videos like this.\n💬 Have a question about ${topic}? Ask in the comments — I read every comment.\n\n🔔 Turn on notifications so you never miss a new upload.\n\n${tags}\n\n—\nMade with free tools from ToolBhai: https://toolbhai.github.io/`;
+  $("#outTa").value=desc;$("#copyBtn").hidden=false;
+  msg("Description ready · "+desc.length+" characters ✓","ok");};
+ $("#copyBtn").onclick=()=>copyText($("#outTa").value,"Description copied");
+}
+if(tool==="ytchapters"){
+ const vidId=u=>{const m=u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{6,})/);return m?m[1]:null;};
+ const fmt=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+  return (h?h+":":"")+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0");};
+ $("#goBtn").onclick=()=>{const names=$("#chapters").value.split("\n").map(x=>x.trim()).filter(Boolean);
+  const dur=parseFloat($("#dur").value);
+  if(names.length<3){msg("Add at least 3 chapter names (YouTube requires 3 or more).","err");return;}
+  if(!dur||dur<1){msg("Enter the video length in minutes.","err");return;}
+  const total=dur*60,step=total/names.length;
+  if(step<10){msg("Chapters would be under 10 seconds each — add fewer chapters or a longer video.","err");return;}
+  const id=vidId($("#ytUrl").value.trim());
+  $("#outTa").value=names.map((n,i)=>fmt(i*step)+" "+n).join("\n");
+  $("#linksTa").value=id?names.map((n,i)=>`${n}: https://www.youtube.com/watch?v=${id}&t=${Math.round(i*step)}s`).join("\n")
+   :"Paste your video link above to get clickable timestamp links.";
+  $("#copyBtn").hidden=false;$("#copyLinksBtn").hidden=!id;
+  msg(names.length+" chapters generated ✓","ok");};
+ $("#copyBtn").onclick=()=>copyText($("#outTa").value,"Chapters copied");
+ $("#copyLinksBtn").onclick=()=>copyText($("#linksTa").value,"Links copied");
+}
